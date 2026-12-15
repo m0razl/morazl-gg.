@@ -4,295 +4,583 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d12">
-<title>M0RAZL.GG — статистика Dota 2</title>
+<title>M0RAZL.GG — Dota 2 Stats</title>
+
 <style>
-:root{--bg:#090d12;--panel:#111923;--line:#223140;--text:#edf5fb;--muted:#91a3b4;--blue:#79cfff;--green:#73d6a0;--red:#ff8585}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 75% -15%,#16334a,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 5%;background:#090d12dc;position:sticky;top:0;z-index:5}
-.logo{font-weight:900;letter-spacing:1.5px;font-size:21px}
-.logo span{color:var(--blue)}
-.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin-left:12px}
-main{max-width:1180px;margin:auto;padding:45px 20px 70px}
-.hero{text-align:center;margin-bottom:35px}
-.eyebrow{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:800}
-h1{font-size:clamp(34px,6vw,58px);margin:12px 0}
-h1 span{color:var(--blue)}
-.hero p{color:var(--muted)}
-.search{display:flex;gap:10px;max-width:700px;margin:25px auto 0;padding:8px;background:#111923;border:1px solid #2b4052;border-radius:15px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:15px}
-button{border:0;border-radius:10px;background:var(--blue);color:#07131c;font-weight:800;padding:12px 20px;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}
-.hint,.profile-note{font-size:12px;color:var(--muted);margin-top:12px}
-.status{text-align:center;color:var(--muted);font-size:13px;margin:15px auto;min-height:20px}
-.status.error{color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
-.card{background:linear-gradient(145deg,#151f2a,#101720);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}
-.metric-label{color:var(--muted);font-size:12px}
-.metric{font-size:27px;font-weight:800;margin-top:6px}
-.profile{display:none;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:25px}
-.profile.show{display:grid}
-.identity{display:flex;align-items:center;gap:17px}
-.avatar{width:72px;height:72px;border-radius:16px;object-fit:cover;background:#1a2a38}
-.player-name{font-size:22px;font-weight:800}
-.player-id{color:var(--muted);font-size:12px}
-.rank{color:var(--blue);font-size:12px;margin-top:4px}
-.bar{height:7px;background:#263442;border-radius:20px;overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#3da9e8,#9de1ff)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.section-title{display:flex;justify-content:space-between;margin:35px 0 14px}
-.section-title h2{font-size:18px;margin:0}
-.section-title span{font-size:11px;color:var(--muted)}
-.table{width:100%;border-collapse:collapse;font-size:13px}
-.table th,.table td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}
-.table th{color:var(--muted)}
-.win{color:var(--green);font-weight:bold}
-.loss{color:var(--red);font-weight:bold}
-.empty{color:var(--muted);font-size:13px;padding:15px 0}
-footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted);font-size:11px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.profile,.two-col{grid-template-columns:1fr}}
-@media(max-width:460px){main{padding:35px 13px}.card{padding:14px}.metric{font-size:23px}.search button{padding:10px}}
+:root {
+  --bg: #080b12;
+  --panel: #111827;
+  --panel2: #172235;
+  --blue: #39aaff;
+  --text: #f1f5f9;
+  --muted: #91a0b5;
+  --border: #26354a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 6%;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--blue); }
+header small { color: var(--muted); }
+main {
+  width: min(1050px, 92%);
+  margin: 35px auto;
+}
+.search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+input:focus { border-color: var(--blue); }
+button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #06111d;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: wait; }
+.message {
+  color: var(--muted);
+  margin: 15px 0;
+  min-height: 20px;
+}
+.profile {
+  display: none;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--panel2);
+}
+.player h2 { margin: 0 0 7px; }
+.muted { color: var(--muted); font-size: 13px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.stat {
+  background: var(--panel2);
+  border-radius: 10px;
+  padding: 16px;
+}
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+.rank-box {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.rank-icon {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 15px #0008);
+}
+.rank-name {
+  font-size: 26px;
+  font-weight: bold;
+}
+.stars {
+  color: #ffc94a;
+  font-size: 24px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+.section-title {
+  font-size: 19px;
+  margin: 0 0 17px;
+}
+.hero-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--panel2);
+  padding: 9px;
+  border-radius: 9px;
+}
+.hero img {
+  width: 65px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.hero-name { font-weight: bold; font-size: 13px; }
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.match:last-child { border-bottom: 0; }
+.match-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.match img {
+  width: 70px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.match-info { min-width: 0; }
+.match-info strong { display: block; }
+.win { color: #4bd68b; font-weight: bold; }
+.loss { color: #ff6b76; font-weight: bold; }
+.load-more {
+  width: 100%;
+  margin-top: 14px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  header { padding: 18px 4%; }
+  main { margin-top: 22px; }
+  .search { flex-direction: column; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .rank-icon { width: 95px; height: 95px; }
+  .rank-name { font-size: 22px; }
+  .panel { padding: 16px; }
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<div>
-<span class="logo">M0RAZL<span>.GG</span></span>
-<span class="tag">DOTA 2 TRACKER</span>
-</div>
+  <div class="logo">M0RAZL<span>.GG</span></div>
+  <small>DOTA 2 PLAYER STATISTICS</small>
 </header>
 
 <main>
-<section class="hero">
-<div class="eyebrow">ТВОЯ ИГРА. ТВОЯ СТАТИСТИКА.</div>
-<h1>Узнай свою <span>игру</span></h1>
-<p>Профили игроков, история матчей и статистика героев Dota 2.</p>
+  <div class="search">
+    <input id="playerId" placeholder="SteamID64 или OpenDota Account ID">
+    <button id="searchBtn" onclick="searchPlayer()">Найти игрока</button>
+  </div>
 
-<div class="search">
-<input id="playerInput" placeholder="Введи Steam ID или account ID">
-<button id="searchBtn">Найти игрока</button>
-</div>
-<div class="hint">Поддерживается SteamID64 или числовой account ID.</div>
-<div class="status" id="status">Введи ID игрока.</div>
-</section>
+  <div class="message" id="message">
+    Введи SteamID64 или Account ID игрока Dota 2.
+  </div>
 
-<section class="profile" id="profile">
-<div class="card">
-<div class="identity">
-<img class="avatar" id="avatar" alt="Аватар">
-<div>
-<div class="player-name" id="playerName">Игрок</div>
-<div class="player-id" id="playerId"></div>
-<div class="rank" id="playerRank">Ранг не указан</div>
-</div>
-</div>
-<div class="profile-note">Информация из открытых данных OpenDota.</div>
-</div>
-<div class="card">
-<div class="metric-label">Винрейт</div>
-<div class="metric" id="winrate">—</div>
-<div class="bar"><i id="winbar" style="width:0%"></i></div>
-<div class="profile-note" id="wlDetail"></div>
-</div>
-</section>
+  <div class="profile" id="profile">
 
-<section class="grid">
-<div class="card"><div class="metric-label">Всего матчей</div><div class="metric" id="matchesTotal">—</div></div>
-<div class="card"><div class="metric-label">Победы</div><div class="metric" id="wins">—</div></div>
-<div class="card"><div class="metric-label">Поражения</div><div class="metric" id="losses">—</div></div>
-<div class="card"><div class="metric-label">MMR</div><div class="metric" id="mmr">—</div></div>
-</section>
+    <section class="panel">
+      <div class="player">
+        <img class="avatar" id="avatar" alt="Аватар">
+        <div>
+          <h2 id="playerName">Игрок</h2>
+          <div class="muted" id="playerIdText"></div>
+        </div>
+      </div>
 
-<div class="two-col">
-<section>
-<div class="section-title"><h2>Любимые герои</h2><span>ПО МАТЧАМ</span></div>
-<div class="card"><div id="heroes" class="empty">Найди игрока.</div></div>
-</section>
-<section>
-<div class="section-title"><h2>Последние матчи</h2><span>ИСТОРИЯ ИГР</span></div>
-<div class="card" style="overflow-x:auto">
-<div id="recent" class="empty">Найди игрока.</div>
-</div>
-</section>
-</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">ПОБЕДЫ</div>
+          <div class="stat-value" id="wins">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ПОРАЖЕНИЯ</div>
+          <div class="stat-value" id="losses">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ВИНРЕЙТ</div>
+          <div class="stat-value" id="winrate">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 class="section-title">РАНГ ИГРОКА</h3>
+      <div class="rank-box">
+        <img class="rank-icon" id="rankIcon" alt="Медаль ранга">
+        <div>
+          <div class="rank-name" id="rankName">Ранг не определён</div>
+          <div class="stars" id="rankStars"></div>
+          <div class="muted" id="rankDescription">
+            Данные OpenDota
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 class="section-title">ЛЮБИМЫЕ ГЕРОИ</h3>
+      <div class="hero-list" id="heroes"></div>
+    </section>
+
+    <section class="panel">
+      <h3 class="section-title">ПОСЛЕДНИЕ МАТЧИ</h3>
+      <div id="matches"></div>
+      <button class="load-more" id="loadMore" onclick="loadMoreMatches()">
+        Загрузить ещё
+      </button>
+    </section>
+
+  </div>
 </main>
 
-<footer>M0RAZL.GG · Неофициальный фанатский сервис Dota 2. Не связан с Valve.</footer>
+<footer>
+  M0RAZL.GG · Статистика предоставляется OpenDota API
+</footer>
 
 <script>
-const $ = id => document.getElementById(id);
-const api = 'https://api.opendota.com/api';
+const API = "https://api.opendota.com/api";
 
-let currentId = null;
+let accountId = null;
 let offset = 0;
-let matches = [];
-let heroesMap = {};
+let loadingMatches = false;
+let heroesData = {};
+let matchesData = [];
 
-const num = n => Number(n || 0).toLocaleString('ru-RU');
+const $ = id => document.getElementById(id);
 
-function status(message,error=false){
-  $('status').textContent=message;
-  $('status').className='status'+(error?' error':'');
+const rankNames = {
+  1: "Рекрут",
+  2: "Страж",
+  3: "Рыцарь",
+  4: "Герой",
+  5: "Легенда",
+  6: "Властелин",
+  7: "Божество",
+  8: "Титан"
+};
+
+function setMessage(text) {
+  $("message").textContent = text;
 }
 
-function getAccountId(value){
-  const s=value.trim();
-  if(!/^\d+$/.test(s)) throw Error('Введи числовой Steam ID или account ID.');
-  const n=BigInt(s);
-  if(s.length>=17){
-    const base=BigInt('76561197960265728');
-    if(n<base) throw Error('Неверный SteamID64.');
-    return String(n-base);
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("ru-RU");
+}
+
+async function api(url) {
+  const response = await fetch(API + url);
+  if (!response.ok) {
+    throw new Error("Ошибка OpenDota: " + response.status);
   }
-  return String(n);
-}
-
-async function get(path){
-  const response=await fetch(api+path);
-  if(!response.ok) throw Error('Ошибка OpenDota: '+response.status);
   return response.json();
 }
 
-async function loadHeroNames(){
-  if(Object.keys(heroesMap).length) return;
-  const data=await get('/constants/heroes');
-  Object.values(data).forEach(h=>{
-    heroesMap[h.id]=h.localized_name;
-  });
+function getAccountId(value) {
+  const id = value.trim();
+
+  if (!/^\d+$/.test(id)) {
+    throw new Error("Введи числовой SteamID64 или Account ID.");
+  }
+
+  if (id.length >= 17) {
+    const converted = BigInt(id) - 76561197960265728n;
+
+    if (converted <= 0n) {
+      throw new Error("Некорректный SteamID64.");
+    }
+
+    return converted.toString();
+  }
+
+  return id;
 }
 
-function renderMatches(){
-  if(!matches.length){
-    $('recent').textContent='Матчи не найдены.';
+function showRank(rankTier) {
+  const rank = Number(rankTier);
+
+  if (!rankTier || !Number.isFinite(rank) || rank < 10) {
+    $("rankIcon").style.display = "none";
+    $("rankName").textContent = "Ранг не определён";
+    $("rankStars").textContent = "";
+    $("rankDescription").textContent =
+      "OpenDota пока не получила данные о медали.";
     return;
   }
 
-  const rows=matches.map(m=>{
-    const won=(m.player_slot<128)===!!m.radiant_win;
-    const name=heroesMap[m.hero_id]||'Герой '+m.hero_id;
+  const medal = Math.floor(rank / 10);
+  const star = rank % 10;
+  const name = rankNames[medal];
 
-    return `<tr>
-      <td>${name}</td>
-      <td class="${won?'win':'loss'}">${won?'Победа':'Поражение'}</td>
-      <td>${m.kills}/${m.deaths}/${m.assists}</td>
-    </tr>`;
-  }).join('');
-
-  $('recent').innerHTML=`
-    <table class="table">
-      <thead><tr><th>Герой</th><th>Результат</th><th>K/D/A</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div style="text-align:center;margin-top:15px">
-      <button id="loadMore">Загрузить ещё</button>
-    </div>
-  `;
-
-  $('loadMore').addEventListener('click',loadMore);
-}
-
-async function loadMore(){
-  const button=$('loadMore');
-  if(button){
-    button.disabled=true;
-    button.textContent='Загрузка…';
+  if (!name) {
+    $("rankIcon").style.display = "none";
+    $("rankName").textContent = "Неизвестный ранг";
+    $("rankStars").textContent = "";
+    return;
   }
 
-  try{
-    const data=await get(
-      `/players/${currentId}/matches?limit=50&offset=${offset}`
-    );
+  $("rankIcon").style.display = "block";
+  $("rankIcon").src =
+    "https://www.opendota.com/assets/images/dota2/rank_icons/rank_icon_" +
+    medal + ".png";
 
-    matches=matches.concat(data);
-    offset+=data.length;
-    renderMatches();
+  $("rankName").textContent = name;
 
-    if(data.length<50 && $('loadMore')){
-      $('loadMore').textContent='Больше матчей нет';
-      $('loadMore').disabled=true;
-    }
-  }catch(e){
-    if($('loadMore')){
-      $('loadMore').disabled=false;
-      $('loadMore').textContent='Повторить';
-    }
-    status(e.message,true);
+  if (medal === 8) {
+    $("rankStars").textContent = "ТИТАН";
+    $("rankDescription").textContent =
+      "Высший ранг Dota 2";
+  } else {
+    const stars = Math.max(0, Math.min(5, star));
+
+    $("rankStars").textContent =
+      stars > 0 ? "★".repeat(stars) : "Звёзды не указаны";
+
+    $("rankDescription").textContent =
+      "Медаль OpenDota · " + stars + " из 5 звёзд";
   }
+
+  $("rankIcon").onerror = () => {
+    $("rankIcon").style.display = "none";
+  };
 }
 
-async function search(){
-  const button=$('searchBtn');
-  button.disabled=true;
-  button.textContent='Загрузка…';
+async function searchPlayer() {
+  const value = $("playerId").value;
 
-  $('profile').classList.remove('show');
+  if (!value.trim()) {
+    setMessage("Сначала введи ID игрока.");
+    return;
+  }
 
-  try{
-    currentId=getAccountId($('playerInput').value);
-    offset=0;
-    matches=[];
+  $("searchBtn").disabled = true;
+  $("profile").style.display = "none";
+  setMessage("Загружаю профиль игрока...");
 
-    status('Загружаем профиль…');
+  try {
+    accountId = getAccountId(value);
+    offset = 0;
+    matchesData = [];
 
-    await loadHeroNames();
-
-    const [p,wl,heroStats]=await Promise.all([
-      get(`/players/${currentId}`),
-      get(`/players/${currentId}/wl`),
-      get(`/players/${currentId}/heroes`)
+    const [player, wl, heroes, constants] = await Promise.all([
+      api("/players/" + accountId),
+      api("/players/" + accountId + "/wl"),
+      api("/players/" + accountId + "/heroes"),
+      api("/constants/heroes")
     ]);
 
-    const total=(wl.win||0)+(wl.lose||0);
-    const rate=total?wl.win/total*100:0;
+    heroesData = constants;
 
-    $('playerName').textContent=p.profile?.personaname||'Игрок Dota 2';
-    $('playerId').textContent='Account ID: '+currentId;
-    $('avatar').src=p.profile?.avatarfull||'';
-    $('playerRank').textContent=p.rank_tier
-      ? 'Ранг: '+Math.floor(p.rank_tier/10)+' · звезда '+p.rank_tier%10
-      : 'Ранг не указан';
+    $("playerName").textContent =
+      player.profile?.personaname || "Игрок Dota 2";
 
-    $('winrate').textContent=total?rate.toFixed(1)+'%':'Нет данных';
-    $('winbar').style.width=rate+'%';
-    $('wlDetail').textContent=num(wl.win)+' побед · '+num(wl.lose)+' поражений';
+    $("avatar").src =
+      player.profile?.avatarfull || "";
 
-    $('matchesTotal').textContent=num(total);
-    $('wins').textContent=num(wl.win);
-    $('losses').textContent=num(wl.lose);
-    $('mmr').textContent=p.computed_mmr!=null?num(p.computed_mmr):'Нет данных';
+    $("playerIdText").textContent =
+      "Account ID: " + accountId;
 
-    const top=heroStats.filter(h=>h.games>0)
-      .sort((a,b)=>b.games-a.games).slice(0,5);
+    const wins = Number(wl.win || 0);
+    const losses = Number(wl.lose || 0);
+    const total = wins + losses;
+    const rate = total ? (wins / total * 100).toFixed(1) : "0.0";
 
-    $('heroes').innerHTML=top.length?top.map(h=>{
-      const wr=h.games?h.win/h.games*100:0;
-      const name=heroesMap[h.hero_id]||'Герой '+h.hero_id;
-      return `<div style="margin-bottom:15px">
-        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px">
-          <b>${name}</b><span>${wr.toFixed(1)}% · ${h.games} игр</span>
-        </div>
-        <div class="bar"><i style="width:${wr}%"></i></div>
-      </div>`;
-    }).join(''):'Нет данных по героям.';
+    $("wins").textContent = formatNumber(wins);
+    $("losses").textContent = formatNumber(losses);
+    $("winrate").textContent = rate + "%";
 
-    $('recent').textContent='Загружаем матчи…';
-    await loadMore();
+    showRank(player.rank_tier);
 
-    $('profile').classList.add('show');
-    status('Профиль загружен.');
-  }catch(e){
-    status(e.message||'Ошибка загрузки.',true);
-  }finally{
-    button.disabled=false;
-    button.textContent='Найти игрока';
+    renderHeroes(heroes.slice(0, 6));
+
+    $("profile").style.display = "block";
+    $("matches").innerHTML = "";
+    setMessage("Профиль загружен.");
+
+    await loadMoreMatches();
+
+  } catch (error) {
+    setMessage(error.message || "Не удалось загрузить профиль.");
+  } finally {
+    $("searchBtn").disabled = false;
   }
 }
 
-$('searchBtn').addEventListener('click',search);
-$('playerInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter') search();
+function renderHeroes(heroes) {
+  const container = $("heroes");
+  container.innerHTML = "";
+
+  if (!heroes.length) {
+    container.textContent = "Нет данных о героях.";
+    return;
+  }
+
+  heroes.forEach(hero => {
+    const data = heroesData[hero.hero_id];
+    if (!data) return;
+
+    const item = document.createElement("div");
+    item.className = "hero";
+
+    const img = document.createElement("img");
+    img.src =
+      "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/" +
+      data.name.replace("npc_dota_hero_", "") + ".png";
+
+    const info = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "hero-name";
+    name.textContent = data.localized_name;
+
+    const details = document.createElement("div");
+    details.className = "muted";
+    details.textContent =
+      hero.games + " матчей · " +
+      (hero.games ? (hero.win / hero.games * 100).toFixed(0) : 0) +
+      "% побед";
+
+    info.append(name, details);
+    item.append(img, info);
+    container.appendChild(item);
+  });
+}
+
+async function loadMoreMatches() {
+  if (!accountId || loadingMatches) return;
+
+  loadingMatches = true;
+  $("loadMore").disabled = true;
+  $("loadMore").textContent = "Загружаю...";
+
+  try {
+    const matches = await api(
+      "/players/" + accountId +
+      "/matches?limit=50&offset=" + offset
+    );
+
+    if (!matches.length) {
+      $("loadMore").textContent = "Больше матчей нет";
+      $("loadMore").disabled = true;
+      return;
+    }
+
+    offset += matches.length;
+    matchesData.push(...matches);
+    renderMatches(matches);
+
+    $("loadMore").textContent = "Загрузить ещё";
+    $("loadMore").disabled = false;
+
+  } catch (error) {
+    $("loadMore").textContent = "Повторить загрузку";
+    $("loadMore").disabled = false;
+    setMessage("Не удалось загрузить матчи: " + error.message);
+  } finally {
+    loadingMatches = false;
+  }
+}
+
+function renderMatches(matches) {
+  const container = $("matches");
+
+  matches.forEach(match => {
+    const hero = heroesData[match.hero_id];
+    const isRadiant = match.player_slot < 128;
+    const won = isRadiant === match.radiant_win;
+
+    const row = document.createElement("div");
+    row.className = "match";
+
+    const left = document.createElement("div");
+    left.className = "match-left";
+
+    const img = document.createElement("img");
+    if (hero) {
+      img.src =
+        "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/" +
+        hero.name.replace("npc_dota_hero_", "") + ".png";
+    }
+
+    const info = document.createElement("div");
+    info.className = "match-info";
+
+    const heroName = document.createElement("strong");
+    heroName.textContent = hero
+      ? hero.localized_name
+      : "Неизвестный герой";
+
+    const stats = document.createElement("div");
+    stats.className = "muted";
+    stats.textContent =
+      match.kills + " / " + match.deaths + " / " +
+      match.assists + " · " +
+      Math.floor(match.duration / 60) + " мин.";
+
+    info.append(heroName, stats);
+    left.append(img, info);
+
+    const result = document.createElement("div");
+    result.className = won ? "win" : "loss";
+    result.textContent = won ? "ПОБЕДА" : "ПОРАЖЕНИЕ";
+
+    row.append(left, result);
+    container.appendChild(row);
+  });
+}
+
+$("playerId").addEventListener("keydown", event => {
+  if (event.key === "Enter") searchPlayer();
 });
 </script>
 </body>

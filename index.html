@@ -4,561 +4,490 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0910">
 <title>M0RAZL.GG — Gaming Analytics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#08060e;--panel:#110d1b;--panel2:#171022;
---purple:#a855f7;--light:#c084fc;--text:#f5efff;
---muted:#9487a8;--border:#30213f;--green:#35d49a;--red:#ff647c;
+ --bg:#0b0910;--panel:#13101b;--panel2:#191422;--line:#292235;
+ --purple:#a879ff;--purple2:#8050d8;--text:#f4efff;--muted:#938ba3;
+ --green:#65d6a0;--red:#ff727d;--radius:18px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:230px;min-width:230px;background:#0c0913;border-right:1px solid var(--border);padding:25px 15px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:10}
-.logo{font-family:Oxanium,sans-serif;font-size:29px;font-weight:800;letter-spacing:-1px;text-align:center;margin:8px 0 7px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#100d17;border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0;z-index:10;display:flex;flex-direction:column}
+.logo{font:800 25px Oxanium;color:var(--text);letter-spacing:1px;padding:4px 12px 30px}
 .logo span{color:var(--purple)}
-.logo-sub{text-align:center;color:var(--muted);font-size:10px;letter-spacing:3px;margin-bottom:45px}
-.nav-label{color:#746681;font-size:10px;letter-spacing:2px;padding:0 12px;margin:17px 0 10px}
-.nav-item{display:flex;align-items:center;gap:13px;padding:13px 14px;color:#a99bb8;border-radius:11px;margin-bottom:5px;cursor:pointer;transition:.2s;font-size:13px}
-.nav-item:hover{background:#1b1229;color:white}
-.nav-item.active{background:linear-gradient(100deg,#51208d,#24113e);color:white;box-shadow:0 0 20px #8b35e533;border:1px solid #7836b7}
-.nav-icon{width:21px;text-align:center;font-size:18px}
-.sidebar-bottom{margin-top:auto}
-.steam-mini{background:linear-gradient(145deg,#1d1230,#100b1a);border:1px solid #55327a;border-radius:15px;padding:18px 12px;text-align:center}
-.steam-mini .steam-symbol{font-size:32px;margin-bottom:9px}
-.steam-mini p{font-size:12px;color:#c8b7dc;line-height:1.6}
-.version{color:#665b73;font-size:10px;margin:25px 8px 0}
-.main{margin-left:230px;width:calc(100% - 230px);padding:25px 32px 50px;max-width:1800px}
-.topbar{display:flex;align-items:center;gap:15px;margin-bottom:28px}
-.search{flex:1;max-width:650px;position:relative}
-.search input{width:100%;background:#120d1c;border:1px solid var(--border);color:white;border-radius:12px;padding:15px 18px 15px 48px;outline:none}
-.search input:focus{border-color:var(--purple);box-shadow:0 0 18px #9333ea22}
-.search-icon{position:absolute;left:17px;top:12px;font-size:20px;color:var(--light)}
-.top-right{margin-left:auto;display:flex;gap:12px;align-items:center}
-.profile-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);padding:7px 12px;border-radius:12px;font-size:12px}
-.avatar{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#9b4de8,#3c1b67);display:grid;place-items:center;font-weight:800;overflow:hidden}
-.hero{position:relative;overflow:hidden;min-height:230px;padding:35px;border:1px solid #38214e;border-radius:19px;background:radial-gradient(ellipse at 82% 50%,#6623a566,transparent 37%),radial-gradient(ellipse at 65% 100%,#4c1c6b55,transparent 45%),linear-gradient(110deg,#100a19,#100a19 48%,#1d0e30);margin-bottom:25px}
-.hero:after{content:"";position:absolute;width:310px;height:310px;right:65px;top:-45px;border-radius:50%;border:1px solid #b66cff33;box-shadow:0 0 50px #a855f733,inset 0 0 45px #a855f722;background:radial-gradient(circle,#8736cb44,#34104e22 60%,transparent 70%)}
-.hero-content{position:relative;z-index:2}
-.hero h1{font-family:Oxanium,sans-serif;font-size:clamp(35px,5vw,58px);margin:0;letter-spacing:-2px}
-.hero h1 span{color:#b65cff}
-.hero h2{font-size:17px;margin:5px 0 12px;font-weight:600}
-.hero p{color:#b8a6ca;font-size:13px;margin:0}
-.steam-big{position:absolute;right:120px;top:30px;z-index:2;width:145px;height:145px;border-radius:50%;background:linear-gradient(145deg,#a855f7,#4c1d75);box-shadow:0 0 45px #a855f788;display:grid;place-items:center}
-.steam-big svg{width:92px;height:92px;fill:white}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 0 15px}
-.section-head h2{font-family:Oxanium,sans-serif;font-size:20px;margin:0}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:20px}
-.panel{background:linear-gradient(145deg,#151020,#100c17);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0}
-.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}
-.panel-title h3{font-size:15px;margin:0}
-.panel-title span{color:var(--light);font-size:12px}
-.game-toolbar{display:flex;gap:10px;margin-bottom:14px}
-.game-toolbar input,.game-toolbar select{min-width:0;background:#0d0915;border:1px solid var(--border);color:#e8d9f8;border-radius:9px;padding:10px;outline:none;font-size:12px}
-.game-toolbar input{flex:1}
-.game-row{display:grid;grid-template-columns:48px minmax(100px,1fr) 100px 105px;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #281b36;transition:.2s}
-.game-row:hover{background:#ffffff06}
-.game-cover{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#452263,#1b1227);border:1px solid #593779;overflow:hidden}
-.game-cover img{width:100%;height:100%;object-fit:cover}
-.game-name{font-size:13px;font-weight:600}
-.game-sub{font-size:10px;color:var(--muted);margin-top:5px}
-.game-hours{font-size:12px;color:#d5c4e7}
-.game-hours small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.game-open{background:#29133f;color:#d8b0ff;border:1px solid #7134a5;border-radius:8px;padding:9px 8px;font-size:11px}
-.game-open:hover{background:#7134a5;color:white}
-.show-all{width:100%;padding:13px;background:#1a1027;color:#c68aff;border:1px solid #64318b;border-radius:9px;margin-top:14px}
-.empty{color:var(--muted);text-align:center;padding:25px 5px;font-size:12px}
-.steam-profile{display:flex;align-items:center;gap:13px;margin:10px 0 18px}
-.steam-avatar{width:62px;height:62px;border-radius:13px;background:linear-gradient(135deg,#8744d2,#32114e);display:grid;place-items:center;font-size:32px;overflow:hidden;flex-shrink:0}
-.steam-avatar img{width:100%;height:100%;object-fit:cover}
-.steam-name{font-weight:700;font-size:15px}
-.steam-level{color:#bda4d4;font-size:11px;margin-top:7px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:16px}
-.stat{text-align:center;border-right:1px solid var(--border);min-width:0}
-.stat:last-child{border:0}
-.stat strong{display:block;font-family:Oxanium,sans-serif;font-size:21px;overflow-wrap:anywhere}
-.stat small{color:var(--muted);font-size:10px}
-.activity-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #281b36}
-.activity-icon{width:39px;height:39px;border-radius:9px;display:grid;place-items:center;background:#26153a;font-size:20px;overflow:hidden;flex-shrink:0}
-.activity-icon img{width:100%;height:100%;object-fit:cover}
-.activity-name{font-size:12px;font-weight:600}
-.activity-date{font-size:10px;color:var(--muted);margin-top:5px}
-.activity-hours{margin-left:auto;font-size:11px;color:#c89bfa;white-space:nowrap}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.7px;padding:13px 12px 8px}
+.nav-btn{width:100%;border:0;background:transparent;color:#aaa1b8;text-align:left;padding:12px;border-radius:11px;margin:2px 0;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:#241a34;color:#d9c2ff}
+.nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;color:var(--muted);font-size:11px;padding:15px 12px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:30px 38px 60px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.page-title{font:700 25px Oxanium}
+.top-status{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:30px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
 .page{display:none}.page.active{display:block}
-.page-intro{background:linear-gradient(120deg,#1c102a,#100b18);border:1px solid var(--border);padding:25px;border-radius:15px;margin-bottom:20px}
-.page-intro h2{font-family:Oxanium,sans-serif;font-size:25px;margin:0 0 8px}
-.page-intro p{color:var(--muted);font-size:12px;margin-bottom:0}
-.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
-.feature-card .big{font-size:27px;margin-bottom:12px}
-.feature-card h3{font-size:14px;margin:0 0 8px}
-.feature-card p{color:var(--muted);font-size:11px;line-height:1.6}
-.steam-connect{background:#160e21;border:1px solid #64358a;border-radius:15px;padding:25px;max-width:600px}
-.steam-connect input{width:100%;background:#0c0812;color:white;border:1px solid var(--border);border-radius:9px;padding:13px;margin:12px 0;outline:none}
-.primary-btn,.action-btn{background:linear-gradient(100deg,#8b36d1,#54228d);border:1px solid #a45ce1;border-radius:9px;padding:12px 20px;color:white;font-weight:600}
-.primary-btn:disabled{opacity:.6;cursor:wait}
-.note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:15px}
-.status{font-size:12px;color:var(--light);line-height:1.6;margin-top:14px}
-.status.success{color:var(--green)}.status.error{color:var(--red)}
-.footer{text-align:center;color:#655873;font-size:10px;padding:30px 0 0}
-
-/* DOTA PAGE */
-.dota-hero{position:relative;overflow:hidden;border:1px solid #633b34;border-radius:18px;padding:27px;background:radial-gradient(ellipse at 85% 50%,#a8321e66,transparent 42%),linear-gradient(110deg,#1b0e10,#29100e 65%,#160b0d);margin-bottom:20px}
-.dota-hero h1{font-family:Oxanium,sans-serif;font-size:clamp(30px,5vw,48px);margin:0 0 6px}
-.dota-hero p{font-size:12px;color:#d6b3a9;margin:0}
-.dota-mark{font-size:56px;position:absolute;right:35px;top:20px;opacity:.85}
-.dota-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.dota-tab{background:#17101d;border:1px solid var(--border);color:#b9a8c9;padding:10px 15px;border-radius:9px;font-size:12px}
-.dota-tab.active{background:#482018;border-color:#a34c32;color:#fff}
-.dota-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.dota-stat{background:linear-gradient(145deg,#17101d,#100b14);border:1px solid var(--border);border-radius:13px;padding:17px;min-width:0}
-.dota-stat strong{display:block;font-family:Oxanium,sans-serif;font-size:25px;overflow-wrap:anywhere}
-.dota-stat small{font-size:10px;color:var(--muted)}
-.dota-stat .green{color:var(--green)}.dota-stat .red{color:var(--red)}
-.dota-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.dota-list-row{display:flex;align-items:center;gap:11px;padding:11px 3px;border-bottom:1px solid #2a1c35}
-.dota-list-row:last-child{border-bottom:0}
-.hero-icon{width:43px;height:43px;border-radius:8px;object-fit:cover;background:#25182e}
-.dota-row-main{flex:1;min-width:0}
-.dota-row-main strong{display:block;font-size:12px}
-.dota-row-main small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-.dota-row-value{text-align:right;font-size:12px;color:#d6b4f7;white-space:nowrap}
-.match-row{display:grid;grid-template-columns:70px minmax(100px,1fr) 90px 90px 85px;gap:10px;align-items:center;padding:13px 5px;border-bottom:1px solid #2b1d37;cursor:pointer}
-.match-row:hover{background:#ffffff08}
-.match-result{font-weight:700;font-size:11px}
-.win{color:var(--green)}.loss{color:var(--red)}
-.match-meta{font-size:10px;color:var(--muted);margin-top:4px}
-.match-hero{display:flex;align-items:center;gap:9px;min-width:0}
-.match-hero img{width:43px;height:25px;object-fit:cover;border-radius:5px}
-.match-hero strong{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.match-kda{text-align:center;font-size:12px}
-.match-open{color:#c78aff;font-size:10px;text-align:right}
-.dota-table-wrap{overflow-x:auto}
-.dota-table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}
-.dota-table th{text-align:left;color:var(--muted);font-weight:500;padding:12px 9px;border-bottom:1px solid var(--border)}
-.dota-table td{padding:11px 9px;border-bottom:1px solid #291c34}
-.dota-table tr:hover td{background:#ffffff06}
-.dota-table .radiant{color:#65d9a7}.dota-table .dire{color:#ff8190}
-.dota-player{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.dota-player img{width:35px;height:22px;object-fit:cover;border-radius:4px}
-.subheading{font-family:Oxanium,sans-serif;font-size:16px;margin:0 0 13px}
-.back-btn{background:#1b1127;border:1px solid #553272;color:#d7b4f6;padding:9px 13px;border-radius:8px;font-size:11px;margin-bottom:14px}
-.match-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-.match-score{font-family:Oxanium,sans-serif;font-size:26px}
+.hero{background:linear-gradient(115deg,#211633,#171020 65%,#17101e);border:1px solid #39294e;border-radius:22px;padding:30px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#a879ff18;filter:blur(30px);right:-65px;top:-100px}
+.hero h1{font:800 clamp(28px,4vw,43px) Oxanium;margin:0 0 8px;position:relative;z-index:1}
+.hero h1 span{color:var(--purple)}
+.hero p{color:#b4a9c5;font-size:13px;margin:0;position:relative;z-index:1}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px;gap:10px}
+.section-head h2{font:700 17px Oxanium;margin:0}
 .muted{color:var(--muted)}
-.loading-line{padding:22px;text-align:center;color:var(--muted);font-size:12px}
-.dota-error{color:var(--red);font-size:12px;padding:15px;line-height:1.7}
-@media(max-width:1100px){.content-grid{grid-template-columns:1fr}.steam-big{right:50px}}
-@media(max-width:750px){
-.sidebar{width:65px;min-width:65px;padding:18px 7px}
-.logo{font-size:0;margin:10px 0 35px}.logo:after{content:"M";font-size:25px;color:var(--purple)}
-.logo-sub,.nav-label,.nav-text,.steam-mini,.version{display:none}
-.nav-item{justify-content:center;padding:13px 5px}.nav-icon{font-size:20px}
-.main{margin-left:65px;width:calc(100% - 65px);padding:16px 12px 35px}
-.hero{padding:24px 18px;min-height:190px}.hero h1{font-size:34px}
-.hero h2{font-size:13px;max-width:240px}.hero p{font-size:11px;max-width:220px}
-.steam-big{width:80px;height:80px;right:15px;top:50px}.steam-big svg{width:52px;height:52px}
-.topbar{gap:8px}.profile-chip{padding:6px}.profile-chip span:last-child{display:none}
-.game-row{grid-template-columns:40px minmax(70px,1fr) 72px;gap:8px}
-.game-cover{width:38px;height:38px}.game-open{display:none}.game-hours{font-size:10px}
-.feature-grid{grid-template-columns:1fr}.panel{padding:13px}
-.game-toolbar select{width:95px}.dota-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dota-columns{grid-template-columns:1fr}.match-row{grid-template-columns:60px minmax(85px,1fr) 55px 65px;gap:6px}
-.match-open{display:none}.dota-hero{padding:20px}.dota-mark{right:15px;font-size:40px;top:22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat-card,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:11px}
+.stat-value{font:700 25px Oxanium}
+.stat-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.profile-card{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:15px}
+.avatar{width:72px;height:72px;border-radius:18px;object-fit:cover;background:#2a2037;border:1px solid #49345f;flex-shrink:0}
+.avatar-fallback{display:grid;place-items:center;font:800 25px Oxanium;color:#d6bdff}
+.profile-name{font:700 21px Oxanium;margin-bottom:5px}
+.profile-id{font-size:11px;color:var(--muted);word-break:break-all}
+.btn{border:1px solid #493363;background:#251936;color:#e3d3ff;border-radius:10px;padding:10px 14px;font-size:12px;transition:.2s}
+.btn:hover{background:#38234e;border-color:var(--purple)}
+.btn.primary{background:var(--purple2);border-color:var(--purple2);color:white}
+.btn.small{padding:7px 10px;font-size:11px}
+.search-row{display:flex;gap:10px;margin-bottom:15px}
+.search{width:100%;background:#100d17;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:11px;outline:none}
+.search:focus{border-color:var(--purple)}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.game-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;transition:.2s}
+.game-card:hover{border-color:#7650a5;transform:translateY(-2px)}
+.game-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:7px}
+.game-meta{font-size:11px;color:var(--muted);margin-bottom:13px}
+.game-actions{display:flex;gap:7px;flex-wrap:wrap}
+.badge{font-size:9px;padding:5px 8px;border-radius:20px;background:#291d39;color:#c9aaff}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:10px;font-weight:600;background:#17121f}
+tr:last-child td{border-bottom:0}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px;background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.notice{padding:13px 15px;border:1px solid #45335b;background:#1c1528;color:#c9b8e3;border-radius:12px;font-size:12px;line-height:1.6;margin:12px 0}
+.error{border-color:#61313b;background:#28171d;color:#ffb4bc}
+.success{color:var(--green)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:9px 13px;font-size:11px}
+.tab.active{background:#2b1d3d;border-color:#7852a5;color:#e2d0ff}
+.match-card{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:9px;font-size:12px}
+.win{color:var(--green)}.loss{color:var(--red)}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-step{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.guide-num{width:30px;height:30px;border-radius:9px;background:#302044;color:#d9c2ff;display:grid;place-items:center;font:700 14px Oxanium;flex-shrink:0}
+.mobile-menu{display:none}
+.loader{color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.game-grid{grid-template-columns:repeat(2,1fr)}.main{padding:25px}}
+@media(max-width:700px){
+ .sidebar{display:none}.main{margin:0;width:100%;padding:17px 14px 90px}
+ .topbar{margin-bottom:18px}.page-title{font-size:21px}
+ .mobile-menu{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#100d17;border-top:1px solid var(--line);padding:8px 4px;justify-content:space-around}
+ .mobile-menu button{border:0;background:none;color:var(--muted);font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px}
+ .mobile-menu button.active{color:var(--purple)}
+ .mobile-menu span{font-size:17px}
+ .hero{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat-card{padding:14px}.stat-value{font-size:21px}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-card{padding:13px}.profile-card{padding:14px;gap:12px}
+ .avatar{width:58px;height:58px;border-radius:14px}
+ .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section-head{margin-top:20px}
 }
-@media(max-width:390px){.game-toolbar{flex-direction:column}.game-toolbar select{width:100%}}
 </style>
 </head>
-
 <body>
-<div class="layout">
+<div class="app">
 <aside class="sidebar">
-<div class="logo">M0RAZL<span>.GG</span></div>
-<div class="logo-sub">GAMING ANALYTICS</div>
-<div class="nav-label">МЕНЮ</div>
-<div class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-text">Главная</span></div>
-<div class="nav-item" data-page="profile"><span class="nav-icon">◉</span><span class="nav-text">Профиль</span></div>
-<div class="nav-item" data-page="games"><span class="nav-icon">🎮</span><span class="nav-text">Игры</span></div>
-<div class="nav-item" data-page="matches"><span class="nav-icon">▥</span><span class="nav-text">Матчи</span></div>
-<div class="nav-item" data-page="teammates"><span class="nav-icon">♟</span><span class="nav-text">Тиммейты</span></div>
-<div class="nav-item" data-page="steam"><span class="nav-icon">◉</span><span class="nav-text">Steam</span></div>
-<div class="sidebar-bottom">
-<div class="steam-mini"><div class="steam-symbol">◉</div><p>Твоя игровая библиотека и статистика Steam.</p></div>
-<div class="version">M0RAZL.GG<br>STEAM ANALYTICS</div>
-</div>
+ <div class="logo">M0RAZL<span>.GG</span></div>
+ <div class="nav-label">ОБЗОР</div>
+ <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+ <button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Мой профиль</button>
+ <button class="nav-btn" data-page="games"><span class="nav-icon">▦</span>Библиотека игр</button>
+ <div class="nav-label">АНАЛИТИКА</div>
+ <button class="nav-btn" data-page="dota"><span class="nav-icon">◆</span>Dota 2</button>
+ <button class="nav-btn" data-page="cs2"><span class="nav-icon">◎</span>Counter-Strike 2</button>
+ <button class="nav-btn" data-page="matches"><span class="nav-icon">◷</span>Матчи</button>
+ <button class="nav-btn" data-page="teammates"><span class="nav-icon">♧</span>Тиммейты</button>
+ <div class="nav-label">ИНФОРМАЦИЯ</div>
+ <button class="nav-btn" data-page="guide"><span class="nav-icon">?</span>Как пользоваться</button>
+ <div class="sidebar-bottom">M0RAZL.GG · Gaming Analytics<br>Personal game dashboard</div>
 </aside>
 
 <main class="main">
-<div class="topbar">
-<div class="search"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Поиск по твоим играм..." autocomplete="off"></div>
-<div class="top-right"><div class="profile-chip"><div class="avatar" id="topAvatar">M</div><span id="topName">m0razl</span></div></div>
-</div>
+ <div class="topbar">
+  <div class="page-title" id="pageTitle">Главная</div>
+  <div class="top-status"><span class="dot"></span><span id="connectionStatus">Подключение...</span></div>
+ </div>
 
-<section class="page active" id="home">
-<div class="hero"><div class="hero-content"><h1>M0RAZL<span>.GG</span></h1><h2>Профессиональная аналитика игр Steam</h2><p>Анализируй. Улучшайся. Побеждай.</p></div>
-<div class="steam-big"><svg viewBox="0 0 64 64"><path d="M32 2a30 30 0 0 0-29 22l16 7a10 10 0 0 1 13-4l8-12A15 15 0 1 1 54 30a15 15 0 0 1-27 9L15 34a10 10 0 0 1-13-3A30 30 0 1 0 32 2zm0 28a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm21-15a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg></div>
-</div>
-<div class="content-grid">
-<div class="panel">
-<div class="panel-title"><h3>🎮 Мои игры в Steam</h3><span id="gameCount">Загрузка...</span></div>
-<div class="game-toolbar"><input id="gameSearch" placeholder="Найти игру..."><select id="sortGames"><option value="hours">По времени</option><option value="name">По названию</option><option value="recent">По активности</option></select></div>
-<div id="gameList"><div class="empty">Загружаем библиотеку Steam...</div></div>
-<button class="show-all" id="showAll" style="display:none">Показать все игры ↓</button>
-</div>
-<div>
-<div class="panel">
-<div class="panel-title"><h3>◉ Профиль Steam</h3><span id="profileStatus">ПОДКЛЮЧЕНИЕ</span></div>
-<div class="steam-profile"><div class="steam-avatar" id="steamAvatar">◉</div><div><div class="steam-name" id="steamName">Загрузка...</div><div class="steam-level" id="steamIdText">Steam ID: —</div></div></div>
-<div class="stat-grid"><div class="stat"><strong id="totalHours">—</strong><small>Часов</small></div><div class="stat"><strong id="totalGames">—</strong><small>Игр</small></div><div class="stat"><strong>—</strong><small>Достижения</small></div></div>
-</div>
-<div class="panel" style="margin-top:18px"><div class="panel-title"><h3>Последняя активность</h3><span>STEAM</span></div><div id="activityList"><div class="empty">Ожидаем данные Steam...</div></div></div>
-</div>
-</div>
-</section>
+ <section class="page active" id="page-home">
+  <div class="hero">
+   <h1>M0RAZL<span>.GG</span></h1>
+   <p>Твоя игровая статистика. Все игры, матчи и достижения — в одном месте.</p>
+  </div>
+  <div class="profile-card">
+   <img id="homeAvatar" class="avatar avatar-fallback" alt="Steam avatar" src="">
+   <div style="min-width:0;flex:1">
+    <div class="profile-name" id="homeName">Загрузка профиля...</div>
+    <div class="profile-id" id="homeSteamId">Steam профиль</div>
+   </div>
+   <button class="btn small" onclick="navigate('profile')">Профиль →</button>
+  </div>
+  <div class="grid">
+   <div class="stat-card"><div class="stat-label">ИГР В БИБЛИОТЕКЕ</div><div class="stat-value" id="homeGames">—</div><div class="stat-sub">Всего игр Steam</div></div>
+   <div class="stat-card"><div class="stat-label">ОБЩЕЕ ВРЕМЯ</div><div class="stat-value" id="homeHours">—</div><div class="stat-sub">Часов во всех играх</div></div>
+   <div class="stat-card"><div class="stat-label">НЕДАВНИЕ ИГРЫ</div><div class="stat-value" id="homeRecent">—</div><div class="stat-sub">Доступная активность</div></div>
+   <div class="stat-card"><div class="stat-label">DOTA 2</div><div class="stat-value" id="homeDota">570</div><div class="stat-sub">Отдельная аналитика</div></div>
+  </div>
+  <div class="section-head"><h2>Недавно запускались</h2><button class="btn small" onclick="navigate('games')">Вся библиотека</button></div>
+  <div id="recentGames" class="game-grid"><div class="loader">Загружаем игры...</div></div>
+ </section>
 
-<section class="page" id="profile">
-<div class="page-intro"><h2>Мой профиль</h2><p>Твоя игровая статистика Steam.</p></div>
-<div class="panel"><div class="steam-profile"><div class="steam-avatar" id="largeAvatar" style="width:85px;height:85px;font-size:43px">◉</div><div><div class="steam-name" id="largeName" style="font-size:22px">Загрузка...</div><div class="steam-level" id="largeSteamId">Steam ID: —</div></div></div>
-<div class="stat-grid"><div class="stat"><strong id="profileGames">—</strong><small>Игры</small></div><div class="stat"><strong id="profileHours">—</strong><small>Часов</small></div><div class="stat"><strong>—</strong><small>Достижения</small></div></div></div>
-<div class="section-head"><h2>Общая статистика</h2></div>
-<div class="feature-grid">
-<div class="feature-card"><div class="big">🎮</div><h3>Любимая игра</h3><p id="favoriteGame">Загрузим после подключения библиотеки.</p></div>
-<div class="feature-card"><div class="big">⌛</div><h3>Игровое время</h3><p>Общее время во всех играх Steam.</p></div>
-<div class="feature-card"><div class="big">🏆</div><h3>Достижения</h3><p>Данные о достижениях пока не подключены.</p></div>
-</div>
-</section>
+ <section class="page" id="page-profile">
+  <div class="section-head"><h2>Мой Steam-профиль</h2><button class="btn small" onclick="loadSteam()">Обновить</button></div>
+  <div class="profile-card">
+   <img id="profileAvatar" class="avatar avatar-fallback" alt="Steam avatar" src="">
+   <div style="min-width:0;flex:1"><div class="profile-name" id="profileName">Загрузка...</div><div class="profile-id" id="profileId">Steam ID</div></div>
+  </div>
+  <div class="grid">
+   <div class="stat-card"><div class="stat-label">ВСЕГО ИГР</div><div class="stat-value" id="profileGames">—</div></div>
+   <div class="stat-card"><div class="stat-label">ОБЩЕЕ ВРЕМЯ</div><div class="stat-value" id="profileHours">—</div><div class="stat-sub">Сумма времени библиотеки</div></div>
+   <div class="stat-card"><div class="stat-label">НЕДАВНИЕ ИГРЫ</div><div class="stat-value" id="profileRecent">—</div></div>
+   <div class="stat-card"><div class="stat-label">СТАТУС</div><div class="stat-value" style="font-size:18px" id="profileStatus">—</div></div>
+  </div>
+  <div class="notice">Общее игровое время рассчитывается по данным библиотеки, которые возвращает Steam backend.</div>
+ </section>
 
-<section class="page" id="games">
-<div class="page-intro"><h2>Моя библиотека</h2><p>Все доступные игры твоего Steam-профиля.</p></div>
-<div class="panel"><div class="panel-title"><h3>Все игры</h3><span id="allGameCount">STEAM</span></div><div id="allGamesList"><div class="empty">Загрузка...</div></div></div>
-</section>
+ <section class="page" id="page-games">
+  <div class="section-head"><h2>Моя библиотека</h2><span class="muted" id="libraryCount">— игр</span></div>
+  <div class="search-row"><input class="search" id="gameSearch" placeholder="Поиск по названию игры..." oninput="renderLibrary()"></div>
+  <div id="libraryGrid" class="game-grid"><div class="loader">Загружаем библиотеку...</div></div>
+ </section>
 
-<section class="page" id="matches">
-<div class="page-intro"><h2>Матчи</h2><p>Матчи Dota 2 из твоего профиля.</p></div>
-<div class="panel"><button class="action-btn" onclick="openDotaTab('matches')">Открыть историю матчей Dota 2 →</button></div>
-</section>
+ <section class="page" id="page-game">
+  <button class="btn small" onclick="navigate('games')">← Назад к библиотеке</button>
+  <div class="section-head"><h2 id="gamePageName">Игра</h2><span class="badge" id="gameAppId"></span></div>
+  <div class="grid">
+   <div class="stat-card"><div class="stat-label">ВРЕМЯ В ИГРЕ</div><div class="stat-value" id="gameHours">—</div></div>
+   <div class="stat-card"><div class="stat-label">ПОСЛЕДНИЙ ЗАПУСК</div><div class="stat-value" style="font-size:17px" id="gameLastPlayed">—</div></div>
+   <div class="stat-card"><div class="stat-label">APP ID</div><div class="stat-value" id="gameIdValue">—</div></div>
+   <div class="stat-card"><div class="stat-label">ДАННЫЕ</div><div class="stat-value" style="font-size:17px" id="gameDataStatus">Steam</div></div>
+  </div>
+  <div id="gameSpecial"></div>
+  <div class="notice">Здесь показываются реальные данные, доступные через Steam и игровые API. Если игра не предоставляет публичную статистику, дополнительные показатели не будут выдумываться.</div>
+ </section>
 
-<section class="page" id="teammates">
-<div class="page-intro"><h2>Тиммейты</h2><p>Игроки, с которыми ты чаще всего проводишь матчи.</p></div>
-<div class="panel"><button class="action-btn" onclick="openDotaTab('peers')">Открыть тиммейтов Dota 2 →</button></div>
-</section>
+ <section class="page" id="page-dota">
+  <div class="section-head"><h2>Dota 2 Analytics</h2><button class="btn small" onclick="loadDota()">Обновить данные</button></div>
+  <div class="notice" id="dotaNotice">Загрузка статистики OpenDota...</div>
+  <div class="grid">
+   <div class="stat-card"><div class="stat-label">ПОБЕДЫ</div><div class="stat-value" id="dotaWins">—</div></div>
+   <div class="stat-card"><div class="stat-label">ПОРАЖЕНИЯ</div><div class="stat-value" id="dotaLosses">—</div></div>
+   <div class="stat-card"><div class="stat-label">WINRATE</div><div class="stat-value" id="dotaRate">—</div></div>
+   <div class="stat-card"><div class="stat-label">РЕЙТИНГ</div><div class="stat-value" id="dotaRank">—</div></div>
+  </div>
+  <div class="tabs">
+   <button class="tab active" data-dota-tab="overview">Обзор</button>
+   <button class="tab" data-dota-tab="matches">Матчи</button>
+   <button class="tab" data-dota-tab="heroes">Герои</button>
+   <button class="tab" data-dota-tab="teammates">Тиммейты</button>
+  </div>
+  <div id="dotaContent"></div>
+ </section>
 
-<section class="page" id="steam">
-<div class="page-intro"><h2>Подключение Steam</h2><p>Управление подключённым профилем.</p></div>
-<div class="steam-connect"><h3>◉ Твой Steam-профиль</h3><p class="note">Введи ссылку на профиль Steam или SteamID64.</p>
-<input id="steamInput" placeholder="SteamID64 или ссылка на профиль">
-<button class="primary-btn" id="steamButton">Подключить профиль</button>
-<div class="status" id="steamStatus">Подключаем твой Steam-профиль...</div>
-<p class="note">Данные загружаются через защищённый сервер M0RAZL.GG. API-ключ не хранится в браузере.</p></div>
-</section>
+ <section class="page" id="page-cs2">
+  <div class="section-head"><h2>Counter-Strike 2</h2></div>
+  <div class="grid">
+   <div class="stat-card"><div class="stat-label">ВРЕМЯ В CS2</div><div class="stat-value" id="csHours">—</div></div>
+   <div class="stat-card"><div class="stat-label">APP ID</div><div class="stat-value">730</div></div>
+   <div class="stat-card"><div class="stat-label">ИСТОЧНИК</div><div class="stat-value" style="font-size:18px">Steam</div></div>
+   <div class="stat-card"><div class="stat-label">FACEIT</div><div class="stat-value" style="font-size:18px" id="faceitStatus">Не подключён</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3 style="font:700 16px Oxanium;margin-top:0">FACEIT-профиль</h3>
+   <p class="muted" style="font-size:12px;line-height:1.6">Для отображения рейтинга FACEIT, матчей и статистики потребуется подключение FACEIT API через backend. API-ключ нельзя размещать в открытом коде сайта.</p>
+   <div class="notice">Интеграция FACEIT пока ожидает настройки backend. Поле ниже можно использовать для сохранения имени профиля на этом устройстве.</div>
+   <div class="search-row"><input class="search" id="faceitNick" placeholder="Твой FACEIT nickname"><button class="btn primary" onclick="saveFaceit()">Сохранить</button></div>
+   <div id="faceitSaved" class="muted" style="font-size:11px"></div>
+  </div>
+ </section>
 
-<!-- DOTA 2 PAGE -->
-<section class="page" id="dota">
-<div class="dota-hero">
-<div class="dota-mark">⚔</div>
-<h1>DOTA 2</h1>
-<p>Персональная игровая аналитика · OpenDota</p>
-<p id="dotaProfileName" style="margin-top:10px;color:#f0c4b8">Загрузка профиля...</p>
-</div>
-<div class="dota-tabs">
-<button class="dota-tab active" data-dota-tab="overview">Обзор</button>
-<button class="dota-tab" data-dota-tab="matches">Матчи</button>
-<button class="dota-tab" data-dota-tab="heroes">Герои</button>
-<button class="dota-tab" data-dota-tab="peers">Тиммейты</button>
-</div>
-<div id="dotaOverview" class="dota-content">
-<div class="dota-stats">
-<div class="dota-stat"><strong id="dotaWins">—</strong><small>Победы</small></div>
-<div class="dota-stat"><strong id="dotaLosses">—</strong><small>Поражения</small></div>
-<div class="dota-stat"><strong id="dotaWinrate">—</strong><small>Винрейт</small></div>
-<div class="dota-stat"><strong id="dotaRank">—</strong><small>Ранг / оценка MMR</small></div>
-</div>
-<div class="dota-columns">
-<div class="panel"><div class="panel-title"><h3>🔥 Последние матчи</h3><span>OpenDota</span></div><div id="overviewMatches"><div class="loading-line">Загружаем матчи...</div></div><button class="show-all" onclick="openDotaTab('matches')">Вся история матчей →</button></div>
-<div class="panel"><div class="panel-title"><h3>🏆 Топ героев</h3><span>По количеству игр</span></div><div id="overviewHeroes"><div class="loading-line">Загружаем героев...</div></div><button class="show-all" onclick="openDotaTab('heroes')">Все герои →</button></div>
-</div>
-<div class="panel" style="margin-top:16px"><div class="panel-title"><h3>Профиль игрока</h3><span>OpenDota</span></div><div id="dotaProfileInfo" class="muted" style="font-size:12px">Загрузка...</div></div>
-</div>
-<div id="dotaMatches" class="dota-content" style="display:none">
-<div class="panel"><div class="panel-title"><h3>История матчей</h3><span>Последние 20</span></div><div id="dotaMatchList"><div class="loading-line">Загружаем историю...</div></div></div>
-</div>
-<div id="dotaHeroes" class="dota-content" style="display:none">
-<div class="panel"><div class="panel-title"><h3>Герои</h3><span>Твоя статистика</span></div><div class="game-toolbar"><input id="heroSearch" placeholder="Поиск героя..."><select id="heroSort"><option value="games">По количеству игр</option><option value="winrate">По винрейту</option><option value="name">По имени</option></select></div><div id="dotaHeroList"><div class="loading-line">Загружаем героев...</div></div></div>
-</div>
-<div id="dotaPeers" class="dota-content" style="display:none">
-<div class="panel"><div class="panel-title"><h3>Тиммейты</h3><span>Совместные матчи</span></div><div id="dotaPeerList"><div class="loading-line">Загружаем тиммейтов...</div></div></div>
-</div>
-<div id="dotaMatchDetail" style="display:none"></div>
-<div class="note">Источник статистики: OpenDota. Данные могут быть неполными, если матчи не загружены или профиль закрыт. Оценка MMR не является точным текущим рейтингом Steam.</div>
-</section>
+ <section class="page" id="page-matches">
+  <div class="section-head"><h2>История матчей Dota 2</h2><button class="btn small" onclick="loadDotaMatches()">Обновить</button></div>
+  <div class="notice">Здесь отображается история матчей отдельно от списка тиммейтов.</div>
+  <div id="matchesList"><div class="loader">Загрузка матчей...</div></div>
+ </section>
 
-<div class="footer">M0RAZL.GG · GAMING ANALYTICS</div>
+ <section class="page" id="page-teammates">
+  <div class="section-head"><h2>Тиммейты Dota 2</h2><button class="btn small" onclick="loadDotaTeammates()">Обновить</button></div>
+  <div class="notice">Игроки, с которыми ты чаще всего попадал в одну команду по данным OpenDota.</div>
+  <div id="teammatesList"><div class="loader">Загрузка тиммейтов...</div></div>
+ </section>
+
+ <section class="page" id="page-guide">
+  <div class="hero"><h1>Как пользоваться <span>M0RAZL.GG</span></h1><p>Краткая инструкция по основным разделам сайта.</p></div>
+  <div class="card">
+   <div class="guide-step"><div class="guide-num">1</div><div><b>Главная</b><p class="muted">Здесь отображаются твой Steam-профиль, количество игр, общее время и недавно запущенные игры.</p></div></div>
+   <div class="guide-step"><div class="guide-num">2</div><div><b>Мой профиль</b><p class="muted">Открой свой профиль, чтобы посмотреть аватар, Steam ID, число игр и суммарное время в библиотеке.</p></div></div>
+   <div class="guide-step"><div class="guide-num">3</div><div><b>Библиотека игр</b><p class="muted">Найди нужную игру через поиск и нажми «Статистика». Откроется внутренняя страница M0RAZL.GG.</p></div></div>
+   <div class="guide-step"><div class="guide-num">4</div><div><b>Dota 2</b><p class="muted">В разделе Dota 2 доступны обзор, история матчей, герои и тиммейты — при наличии данных OpenDota.</p></div></div>
+   <div class="guide-step"><div class="guide-num">5</div><div><b>Матчи и тиммейты</b><p class="muted">Это два отдельных раздела: в первом история игр, во втором — игроки, с которыми ты играл.</p></div></div>
+   <div class="guide-step"><div class="guide-num">6</div><div><b>CS2 и FACEIT</b><p class="muted">Время CS2 берётся из Steam. Для подробной статистики FACEIT необходимо подключение API на сервере.</p></div></div>
+   <div class="guide-step"><div class="guide-num">7</div><div><b>Телефон</b><p class="muted">На мобильном устройстве используй нижнее меню. В библиотеке у каждой игры есть отдельная кнопка статистики.</p></div></div>
+  </div>
+ </section>
 </main>
 </div>
 
+<nav class="mobile-menu">
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="profile"><span>◉</span>Профиль</button>
+ <button data-page="games"><span>▦</span>Игры</button>
+ <button data-page="dota"><span>◆</span>Dota 2</button>
+ <button data-page="guide"><span>?</span>Помощь</button>
+</nav>
+
 <script>
-const API_URL="https://m0razl-steam-api.onrender.com";
-const OPENDOTA="https://api.opendota.com/api";
-const DEFAULT_STEAM_ID="76561199446644790";
-const DOTA_ACCOUNT_ID="1486410062";
+const STEAM_ID="76561199446644790";
+const OPENDOTA_ID="1486410062";
+const STEAM_API="https://m0razl-steam-api.onrender.com/api/steam/profile/";
+const OD="https://api.opendota.com/api";
 
-let games=[],recentGames=[],expanded=false,currentSteamId=DEFAULT_STEAM_ID,loading=false;
-let dotaLoaded=false,dotaLoading=false;
-let dotaData={profile:null,wl:null,heroes:[],matches:[],peers:[],heroMap:{}};
+let steamData=null;
+let games=[];
+let dotaData={profile:null,wl:null,matches:[],heroes:[],peers:[]};
+let currentDotaTab="overview";
+let currentGame=null;
+
 const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+const hoursFromMinutes=n=>Math.round((Number(n||0)/60)*10)/10;
+const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function navigate(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=$("page-"+page);
+ if(target)target.classList.add("active");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={home:"Главная",profile:"Мой профиль",games:"Библиотека игр",game:"Статистика игры",dota:"Dota 2 Analytics",cs2:"Counter-Strike 2",matches:"Матчи",teammates:"Тиммейты",guide:"Инструкция"};
+ setText("pageTitle",titles[page]||"M0RAZL.GG");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(page==="matches")loadDotaMatches();
+ if(page==="teammates")loadDotaTeammates();
+ if(page==="dota"&&!dotaData.profile)loadDota();
 }
-function formatHours(minutes){return (Number(minutes||0)/60).toLocaleString("ru-RU",{maximumFractionDigits:1});}
-function getSteamId(value){const match=value.match(/\d{17}/);return match?match[0]:null;}
-function formatDate(timestamp){
-if(!timestamp)return "Дата неизвестна";
-return new Date(timestamp*1000).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-}
-function duration(seconds){
-if(!seconds)return "—";
-return Math.floor(seconds/60)+" мин.";
-}
-function number(value){return Number(value||0).toLocaleString("ru-RU");}
-function winrate(w,l){return w+l?((w/(w+l))*100).toFixed(1)+"%":"—";}
-function dotaApi(path){return fetch(OPENDOTA+path).then(async response=>{
-if(!response.ok)throw new Error("OpenDota ответил с ошибкой "+response.status);
-return response.json();
-});}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 
-function gameRow(game){
-const icon=game.icon?`<img src="${escapeHTML(game.icon)}" alt="" loading="lazy">`:"🎮";
-return `<div class="game-row">
-<div class="game-cover">${icon}</div>
-<div><div class="game-name">${escapeHTML(game.name)}</div><div class="game-sub">Steam · App ID: ${escapeHTML(game.appId)}</div></div>
-<div class="game-hours">${formatHours(game.playtimeMinutes)} ч.<small>${game.recentMinutes?formatHours(game.recentMinutes)+" ч. за 2 недели":"Нет недавней активности"}</small></div>
-<button class="game-open" onclick="openGame('${escapeHTML(game.appId)}')">Открыть →</button>
-</div>`;
-}
-function renderGames(){
-const search=$("gameSearch").value.toLowerCase(),sort=$("sortGames").value;
-let filtered=games.filter(game=>game.name.toLowerCase().includes(search));
-if(sort==="hours")filtered.sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes);
-if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
-if(sort==="recent")filtered.sort((a,b)=>b.recentMinutes-a.recentMinutes);
-const shown=expanded?filtered:filtered.slice(0,8);
-$("gameCount").textContent=games.length+" игр";$("allGameCount").textContent=games.length+" игр";
-$("gameList").innerHTML=shown.length?shown.map(gameRow).join():'<div class="empty">Игры не найдены</div>';
-$("allGamesList").innerHTML=filtered.length?filtered.map(gameRow).join():'<div class="empty">Игры не найдены</div>';
-$("showAll").textContent=expanded?"Свернуть ↑":"Показать все игры ↓";
-$("showAll").style.display=filtered.length>8?"block":"none";
-}
-function updateProfile(data){
-const profile=data.profile,library=data.library;
-const avatar=profile.avatar?`<img src="${escapeHTML(profile.avatar)}" alt="Steam avatar">`:"◉";
-$("steamAvatar").innerHTML=avatar;$("largeAvatar").innerHTML=avatar;$("topAvatar").innerHTML=avatar;
-$("steamName").textContent=profile.name;$("largeName").textContent=profile.name;$("topName").textContent=profile.name;
-$("steamIdText").textContent="Steam ID: "+profile.steamId;$("largeSteamId").textContent="Steam ID: "+profile.steamId;
-const hours=formatHours(library.totalMinutes),count=library.totalGames;
-$("totalHours").textContent=hours;$("totalGames").textContent=count;
-$("profileHours").textContent=hours;$("profileGames").textContent=count;
-$("profileStatus").textContent="ПОДКЛЮЧЕНО";
-if(games.length){const favorite=[...games].sort((a,b)=>b.playtimeMinutes-a.playtimeMinutes)[0];$("favoriteGame").textContent=favorite.name+" — "+formatHours(favorite.playtimeMinutes)+" ч.";}
-}
-function renderActivity(){
-if(!recentGames.length){$("activityList").innerHTML='<div class="empty">Нет данных о недавних играх.</div>';return;}
-$("activityList").innerHTML=recentGames.map(game=>{
-const icon=game.icon?`<img src="${escapeHTML(game.icon)}" alt="" loading="lazy">`:"🎮";
-return `<div class="activity-item"><div class="activity-icon">${icon}</div><div><div class="activity-name">${escapeHTML(game.name)}</div><div class="activity-date">Недавняя активность</div></div><div class="activity-hours">${formatHours(game.recentMinutes)} ч.</div></div>`;
-}).join("");
-}
-async function connectSteam(){
-if(loading)return;
-const status=$("steamStatus"),button=$("steamButton"),steamId=getSteamId($("steamInput").value.trim());
-if(!steamId){status.className="status error";status.textContent="Не удалось распознать SteamID64. Проверь ссылку.";return;}
-loading=true;button.disabled=true;button.textContent="Загрузка...";
-status.className="status";status.textContent="Подключаем Steam и загружаем библиотеку...";
-try{
-const response=await fetch(`${API_URL}/api/steam/profile/${steamId}`);
-const data=await response.json();
-if(!response.ok)throw new Error(data.error||"Ошибка Steam API");
-if(!data.profile||!data.library)throw new Error("Сервер вернул неполные данные");
-currentSteamId=steamId;
-games=(data.library.games||[]).map(game=>({...game,recentMinutes:game.recentMinutes||0}));
-recentGames=data.recentGames||[];
-updateProfile(data);renderGames();renderActivity();
-$("globalSearch").value="";$("gameSearch").value="";expanded=false;
-status.className="status success";status.textContent=`Steam подключён! Загружено игр: ${games.length}.`;
-}catch(error){
-console.error(error);status.className="status error";status.textContent="Ошибка подключения: "+error.message;$("profileStatus").textContent="ОШИБКА";
-}finally{loading=false;button.disabled=false;button.textContent="Подключить профиль";}
+function setAvatar(imgId,url,name){
+ const img=$(imgId);
+ if(!img)return;
+ img.onerror=()=>{img.onerror=null;img.removeAttribute("src");img.classList.add("avatar-fallback");img.alt=(name||"M").slice(0,1).toUpperCase();img.style.display="grid";img.style.color="#d6bdff";img.style.fontSize="25px";img.style.fontWeight="800";img.style.textAlign="center";img.style.lineHeight=img.clientHeight+"px";img.src="";img.style.background="#2a2037";};
+ if(url){img.classList.remove("avatar-fallback");img.src=url;}
+ else{img.removeAttribute("src");img.classList.add("avatar-fallback");img.alt=(name||"M").slice(0,1).toUpperCase();}
 }
 
-/* NAVIGATION */
-function showPage(page){
-document.querySelectorAll(".page").forEach(element=>element.classList.remove("active"));
-$(page).classList.add("active");
-document.querySelectorAll(".nav-item").forEach(element=>element.classList.toggle("active",element.dataset.page===page));
-window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".nav-item").forEach(item=>{
-item.addEventListener("click",()=>{
-const page=item.dataset.page;
-if(page==="matches"){showPage("dota");openDotaTab("matches");return;}
-if(page==="teammates"){showPage("dota");openDotaTab("peers");return;}
-showPage(page);
-});
-});
-function openGame(appId){
-if(String(appId)==="570"){showPage("dota");loadDota();openDotaTab("overview");}
-else window.open(`https://store.steampowered.com/app/${encodeURIComponent(appId)}/`,"_blank","noopener");
+function normalizeGame(g){
+ return {
+  appid:Number(g.appid??g.appId??g.id??0),
+  name:g.name||g.title||"Неизвестная игра",
+  minutes:Number(g.playtime_forever??g.playtime_minutes??g.totalMinutes??g.minutes??0),
+  lastPlayed:Number(g.rtime_last_played??g.last_played??g.lastPlayed??0)
+ };
 }
 
-/* DOTA 2 */
-function openDotaTab(tab){
-showDotaContent(tab);
-if(tab==="matches"&&!dotaData.matches.length)loadDota();
-if(tab==="heroes"&&!dotaData.heroes.length)loadDota();
-if(tab==="peers"&&!dotaData.peers.length)loadDota();
+function getTotalMinutes(){
+ const apiTotal=Number(steamData?.library?.totalMinutes||0);
+ if(apiTotal>0)return apiTotal;
+ return games.reduce((sum,g)=>sum+g.minutes,0);
 }
-function showDotaContent(tab){
-$("dotaMatchDetail").style.display="none";
-document.querySelectorAll(".dota-content").forEach(el=>el.style.display="none");
-const map={overview:"dotaOverview",matches:"dotaMatches",heroes:"dotaHeroes",peers:"dotaPeers"};
-$(map[tab]).style.display="block";
-document.querySelectorAll(".dota-tab").forEach(el=>el.classList.toggle("active",el.dataset.dotaTab===tab));
+
+async function loadSteam(){
+ setText("connectionStatus","Загрузка Steam...");
+ try{
+  const res=await fetch(STEAM_API+STEAM_ID);
+  if(!res.ok)throw new Error("Steam backend ответил "+res.status);
+  steamData=await res.json();
+  const profile=steamData.profile||{};
+  const library=steamData.library||{};
+  games=(library.games||[]).map(normalizeGame);
+  // Dota 2 закрепляется в библиотеке, даже если Steam не вернул её в списке.
+  if(!games.some(g=>g.appid===570))games.unshift({appid:570,name:"Dota 2",minutes:0,lastPlayed:0,pinned:true});
+  const name=profile.name||profile.personaname||"Steam пользователь";
+  const avatar=profile.avatarfull||profile.avatar||profile.avatarmedium||"";
+  const total=hoursFromMinutes(getTotalMinutes());
+  const recent=steamData.recentGames||steamData.recentlyPlayedGames||[];
+  setText("homeName",name);setText("profileName",name);
+  setText("homeSteamId",profile.steamId||profile.steamid||STEAM_ID);
+  setText("profileId","Steam ID: "+(profile.steamId||profile.steamid||STEAM_ID));
+  setAvatar("homeAvatar",avatar,name);setAvatar("profileAvatar",avatar,name);
+  setText("homeGames",fmt(library.totalGames||games.length));
+  setText("profileGames",fmt(library.totalGames||games.length));
+  setText("homeHours",fmt(total));setText("profileHours",fmt(total));
+  setText("homeRecent",fmt(recent.length));setText("profileRecent",fmt(recent.length));
+  setText("profileStatus","Подключён");
+  setText("connectionStatus","Steam подключён");
+  renderLibrary();renderRecent(recent);
+  const cs=games.find(g=>g.appid===730);setText("csHours",cs?fmt(hoursFromMinutes(cs.minutes))+" ч":"Нет данных");
+ }catch(err){
+  setText("connectionStatus","Ошибка Steam");
+  $("libraryGrid").innerHTML='<div class="empty">Не удалось загрузить библиотеку Steam.<br>'+escapeHTML(err.message)+'</div>';
+  $("recentGames").innerHTML='<div class="empty">Нет данных для отображения.</div>';
+  console.error("Steam error:",err);
+ }
 }
-document.querySelectorAll(".dota-tab").forEach(btn=>btn.addEventListener("click",()=>openDotaTab(btn.dataset.dotaTab)));
+
+function renderRecent(recent){
+ const list=recent.slice(0,6).map(x=>{
+  const g=normalizeGame(x);
+  return games.find(a=>a.appid===g.appid)||g;
+ });
+ if(!list.length){$("recentGames").innerHTML='<div class="empty">Недавняя активность пока недоступна.</div>';return;}
+ $("recentGames").innerHTML=list.map(g=>gameCard(g)).join("");
+}
+
+function gameCard(g){
+ return `<article class="game-card">
+  <div class="game-name">${escapeHTML(g.name)}</div>
+  <div class="game-meta">${fmt(hoursFromMinutes(g.minutes))} ч в Steam</div>
+  <div class="game-actions"><span class="badge">${g.appid===570?"DOTA 2":g.appid===730?"CS2":"STEAM"}</span>
+  <button class="btn small" onclick="openGame(${g.appid})">Статистика</button></div>
+ </article>`;
+}
+
+function renderLibrary(){
+ const q=($("gameSearch")?.value||"").toLowerCase().trim();
+ const filtered=games.filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>b.minutes-a.minutes);
+ setText("libraryCount",fmt(filtered.length)+" игр");
+ $("libraryGrid").innerHTML=filtered.length?filtered.map(gameCard).join(""):'<div class="empty">Игры не найдены.</div>';
+}
+
+function openGame(appid){
+ const game=games.find(g=>g.appid===Number(appid))||{appid:Number(appid),name:appid===570?"Dota 2":appid===730?"Counter-Strike 2":"Игра",minutes:0,lastPlayed:0};
+ if(Number(appid)===570){navigate("dota");return;}
+ if(Number(appid)===730){navigate("cs2");return;}
+ currentGame=game;
+ setText("gamePageName",game.name);setText("gameAppId","APP "+game.appid);
+ setText("gameIdValue",game.appid);
+ setText("gameHours",fmt(hoursFromMinutes(game.minutes))+" ч");
+ setText("gameLastPlayed",game.lastPlayed?new Date(game.lastPlayed*1000).toLocaleDateString("ru-RU"):"Нет данных");
+ setText("gameDataStatus","Steam");
+ $("gameSpecial").innerHTML='<div class="card" style="margin-top:14px"><h3 style="font:700 16px Oxanium">Статистика '+escapeHTML(game.name)+'</h3><p class="muted" style="font-size:12px">Steam сообщает время игры. Дополнительные показатели появятся, когда для этой игры будет доступен источник статистики.</p></div>';
+ navigate("game");
+}
+
+async function odFetch(path){
+ const r=await fetch(OD+path);
+ if(!r.ok){
+  let detail="";
+  try{detail=await r.text();}catch(e){}
+  throw new Error("OpenDota HTTP "+r.status+(detail?" — "+detail.slice(0,120):""));
+ }
+ return r.json();
+}
 
 async function loadDota(){
-if(dotaLoading)return;
-dotaLoading=true;
-$("dotaProfileName").textContent="Загружаем данные OpenDota...";
-try{
-const id=DOTA_ACCOUNT_ID;
-const [profile,wl,heroes,matches,peers,heroList]=await Promise.all([
-dotaApi(`/players/${id}`),
-dotaApi(`/players/${id}/wl`),
-dotaApi(`/players/${id}/heroes`),
-dotaApi(`/players/${id}/recentMatches`),
-dotaApi(`/players/${id}/peers`),
-dotaApi(`/heroes`)
-]);
-dotaData={profile,wl,heroes,matches,peers,heroMap:{}};
-heroList.forEach(hero=>dotaData.heroMap[hero.id]=hero);
-dotaLoaded=true;
-renderDotaOverview();renderDotaMatches();renderDotaHeroes();renderDotaPeers();
-}catch(error){
-console.error(error);
-$("dotaProfileName").textContent="Не удалось загрузить профиль";
-$("dotaOverview").innerHTML=`<div class="panel dota-error">Ошибка загрузки OpenDota: ${escapeHTML(error.message)}.<br>Попробуй обновить страницу немного позже. Если профиль не найден, проверь публичность игровых данных Dota 2.</div>`;
-$("dotaMatchList").innerHTML=`<div class="dota-error">${escapeHTML(error.message)}</div>`;
-$("dotaHeroList").innerHTML=`<div class="dota-error">${escapeHTML(error.message)}</div>`;
-$("dotaPeerList").innerHTML=`<div class="dota-error">${escapeHTML(error.message)}</div>`;
-}finally{dotaLoading=false;}
+ setText("dotaNotice","Загружаем профиль Dota 2 из OpenDota...");
+ try{
+  const [profile,wl,matches,heroes,peers]=await Promise.all([
+   odFetch("/players/"+OPENDOTA_ID),
+   odFetch("/players/"+OPENDOTA_ID+"/wl"),
+   odFetch("/players/"+OPENDOTA_ID+"/matches?limit=20"),
+   odFetch("/players/"+OPENDOTA_ID+"/heroes"),
+   odFetch("/players/"+OPENDOTA_ID+"/peers")
+  ]);
+  if(!profile||!profile.profile)throw new Error("OpenDota не вернул игровой профиль. Возможно, профиль ещё не индексирован или ID не совпадает.");
+  dotaData={profile,wl,matches,heroes,peers};
+  const wins=Number(wl.win||0),losses=Number(wl.lose||0),total=wins+losses;
+  setText("dotaWins",fmt(wins));setText("dotaLosses",fmt(losses));
+  setText("dotaRate",total?((wins/total)*100).toFixed(1)+"%":"—");
+  setText("dotaRank",profile.rank_tier?"Ранг "+profile.rank_tier:"Нет данных");
+  setText("dotaNotice","Профиль загружен: "+(profile.profile.personaname||"Dota игрок"));
+  renderDotaTab(currentDotaTab);
+ }catch(err){
+  setText("dotaNotice","Ошибка загрузки OpenDota: "+err.message);
+  $("dotaContent").innerHTML='<div class="empty error">OpenDota не смог загрузить профиль.<br><br>Проверь, что профиль Dota 2 публичный, и что OpenDota Account ID соответствует Steam-профилю.<br><br>Техническая ошибка: '+escapeHTML(err.message)+'</div>';
+  console.error("OpenDota:",err);
+ }
 }
-function heroName(id){return dotaData.heroMap[id]?.localized_name||"Неизвестный герой";}
-function heroImage(id){
-const name=dotaData.heroMap[id]?.name;
-return name?`https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${name.replace("npc_dota_hero_","")}.png`:"";
-}
-function renderDotaOverview(){
-const p=dotaData.profile||{},wl=dotaData.wl||{win:0,lose:0};
-const wins=Number(wl.win||0),losses=Number(wl.lose||0);
-$("dotaWins").textContent=number(wins);$("dotaLosses").textContent=number(losses);
-$("dotaWinrate").textContent=winrate(wins,losses);
-$("dotaRank").textContent=p.computed_mmr?number(p.computed_mmr):p.rank_tier?`Ранг ${Math.floor(p.rank_tier/10)}`:"Нет данных";
-$("dotaProfileName").textContent=(p.profile?.personaname||"Игрок Dota 2")+" · Account ID "+DOTA_ACCOUNT_ID;
-const medal=p.rank_tier?`Ранг OpenDota: ${p.rank_tier}`:"Ранг не определён";
-const mmr=p.computed_mmr?`Оценка MMR OpenDota: ${number(p.computed_mmr)}`:"Оценка MMR недоступна";
-$("dotaProfileInfo").innerHTML=`<div>${escapeHTML(medal)}</div><div style="margin-top:7px">${escapeHTML(mmr)}</div><div style="margin-top:7px">Профиль: <a style="color:#c084fc" href="https://www.opendota.com/players/${DOTA_ACCOUNT_ID}" target="_blank" rel="noopener">Открыть OpenDota</a></div>`;
-$("overviewMatches").innerHTML=renderMatchRows(dotaData.matches.slice(0,5));
-const top=[...dotaData.heroes].sort((a,b)=>b.games-a.games).slice(0,5);
-$("overviewHeroes").innerHTML=top.length?top.map(renderHeroRow).join(""):'<div class="empty">Нет данных по героям</div>';
-}
-function renderMatchRows(matches){
-if(!matches.length)return '<div class="empty">Матчи не найдены или ещё не загружены.</div>';
-return matches.map(m=>{
-const won=m.radiant_win===(m.player_slot<128);
-const hero=heroName(m.hero_id),image=heroImage(m.hero_id);
-return `<div class="match-row" onclick="openMatch(${m.match_id})">
-<div><div class="match-result ${won?"win":"loss"}">${won?"ПОБЕДА":"ПОРАЖЕНИЕ"}</div><div class="match-meta">${formatDate(m.start_time)}</div></div>
-<div class="match-hero">${image?`<img src="${image}" alt="">`:""}<strong>${escapeHTML(hero)}</strong></div>
-<div class="match-kda">${m.kills||0}/${m.deaths||0}/${m.assists||0}<div class="match-meta">K/D/A</div></div>
-<div class="match-kda">${m.duration?duration(m.duration):"—"}<div class="match-meta">Длительность</div></div>
-<div class="match-open">Разбор →</div>
-</div>`;
-}).join("");
-}
-function renderDotaMatches(){$("dotaMatchList").innerHTML=renderMatchRows(dotaData.matches);}
-function renderHeroRow(h){
-const image=heroImage(h.hero_id),games=Number(h.games||0),wins=Number(h.win||0);
-return `<div class="dota-list-row">${image?`<img class="hero-icon" src="${image}" alt="">`:""}
-<div class="dota-row-main"><strong>${escapeHTML(heroName(h.hero_id))}</strong><small>${number(games)} игр · ${number(wins)} побед</small></div>
-<div class="dota-row-value">${winrate(wins,games-wins)}</div></div>`;
-}
-function renderDotaHeroes(){
-let list=[...dotaData.heroes];
-const search=$("heroSearch").value.toLowerCase(),sort=$("heroSort").value;
-list=list.filter(h=>heroName(h.hero_id).toLowerCase().includes(search));
-if(sort==="games")list.sort((a,b)=>b.games-a.games);
-if(sort==="winrate")list.sort((a,b)=>(b.games?b.win/b.games:0)-(a.games?a.win/a.games:0));
-if(sort==="name")list.sort((a,b)=>heroName(a.hero_id).localeCompare(heroName(b.hero_id)));
-$("dotaHeroList").innerHTML=list.length?list.map(renderHeroRow).join(""):'<div class="empty">Герои не найдены</div>';
-}
-function renderDotaPeers(){
-const list=[...dotaData.peers].sort((a,b)=>(b.with_games||0)-(a.with_games||0)).slice(0,50);
-$("dotaPeerList").innerHTML=list.length?list.map(peer=>{
-const together=Number(peer.with_games||0),wins=Number(peer.with_win||0);
-const avatar=peer.avatar?`<img class="hero-icon" src="${escapeHTML(peer.avatar)}" alt="">`:`<div class="hero-icon" style="display:grid;place-items:center">♟</div>`;
-return `<div class="dota-list-row">${avatar}<div class="dota-row-main"><strong>${escapeHTML(peer.personaname||("Игрок "+peer.account_id))}</strong><small>${number(together)} совместных матчей · ${number(wins)} побед вместе</small></div><div class="dota-row-value">${winrate(wins,together-wins)}</div></div>`;
-}).join(""):'<div class="empty">Данные о тиммейтах не найдены.</div>';
-}
-async function openMatch(matchId){
-$("dotaOverview").style.display="none";$("dotaMatches").style.display="none";$("dotaHeroes").style.display="none";$("dotaPeers").style.display="none";
-const box=$("dotaMatchDetail");box.style.display="block";
-box.innerHTML=`<button class="back-btn" onclick="openDotaTab('matches')">← Назад к матчам</button><div class="panel"><div class="loading-line">Загружаем подробности матча ${matchId}...</div></div>`;
-try{
-const match=await dotaApi(`/matches/${matchId}`);
-renderMatchDetail(match);
-}catch(error){box.innerHTML=`<button class="back-btn" onclick="openDotaTab('matches')">← Назад к матчам</button><div class="panel dota-error">Не удалось загрузить матч: ${escapeHTML(error.message)}</div>`;}
-}
-function renderMatchDetail(match){
-const box=$("dotaMatchDetail");
-const players=match.players||[];
-const myPlayer=players.find(p=>Number(p.account_id)===Number(DOTA_ACCOUNT_ID));
-const myRadiant=myPlayer?myPlayer.player_slot<128:true;
-const radiant=players.filter(p=>p.player_slot<128),dire=players.filter(p=>p.player_slot>=128);
-const won=match.radiant_win===(myPlayer?myRadiant:true);
-const teamTable=(list,team)=>`<h3 class="subheading ${team==="Radiant"?"radiant":"dire"}">${team==="Radiant"?"Radiant":"Dire"} · ${team==="Radiant"?match.radiant_score??"—":match.dire_score??"—"}</h3>
-<div class="dota-table-wrap"><table class="dota-table"><thead><tr><th>Игрок</th><th>Герой</th><th>K/D/A</th><th>GPM</th><th>XPM</th><th>Урон</th><th>Фарм</th></tr></thead><tbody>
-${list.map(p=>`<tr><td>${escapeHTML(p.personaname|| (p.account_id?"Игрок "+p.account_id:"Аноним"))}${Number(p.account_id)===Number(DOTA_ACCOUNT_ID)?' <span style="color:#c084fc"> (ТЫ)</span>':""}</td>
-<td><div class="dota-player">${heroImage(p.hero_id)?`<img src="${heroImage(p.hero_id)}" alt="">`:""}${escapeHTML(heroName(p.hero_id))}</div></td>
-<td>${p.kills??0}/${p.deaths??0}/${p.assists??0}</td><td>${p.gold_per_min??"—"}</td><td>${p.xp_per_min??"—"}</td><td>${number(p.hero_damage)}</td><td>${p.last_hits??"—"}</td></tr>`).join("")}
-</tbody></table></div>`;
-box.innerHTML=`<button class="back-btn" onclick="openDotaTab('matches')">← Назад к матчам</button>
-<div class="panel">
-<div class="match-detail-head"><div><h2 style="margin:0;font-family:Oxanium">РАЗБОР МАТЧА</h2><div class="muted" style="font-size:11px;margin-top:6px">ID: ${match.match_id} · ${formatDate(match.start_time)} · ${duration(match.duration)}</div></div>
-<div class="match-result ${won?"win":"loss"}">${won?"ПОБЕДА":"ПОРАЖЕНИЕ"}</div></div>
-<div class="match-score">${match.radiant_score??"—"} : ${match.dire_score??"—"}</div>
-<div class="muted" style="font-size:11px;margin:5px 0 20px">Результат матча · ${match.league?.name?escapeHTML(match.league.name):"Публичный матч"}</div>
-${teamTable(radiant,"Radiant")}
-<div style="height:22px"></div>${teamTable(dire,"Dire")}
-</div>`;
-}
-$("heroSearch").addEventListener("input",renderDotaHeroes);
-$("heroSort").addEventListener("change",renderDotaHeroes);
 
-/* EVENTS */
-$("gameSearch").addEventListener("input",()=>{expanded=true;renderGames();});
-$("sortGames").addEventListener("change",renderGames);
-$("showAll").addEventListener("click",()=>{expanded=!expanded;renderGames();});
-$("globalSearch").addEventListener("input",event=>{$("gameSearch").value=event.target.value;expanded=true;showPage("home");renderGames();});
-$("steamInput").value=DEFAULT_STEAM_ID;
-$("steamButton").addEventListener("click",connectSteam);
-renderGames();
-connectSteam();
+document.querySelectorAll("[data-dota-tab]").forEach(b=>b.addEventListener("click",()=>{
+ currentDotaTab=b.dataset.dotaTab;
+ document.querySelectorAll("[data-dota-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ renderDotaTab(currentDotaTab);
+}));
+
+function renderDotaTab(tab){
+ if(tab==="overview"){
+  const p=dotaData.profile?.profile||{};
+  $("dotaContent").innerHTML=`<div class="profile-card">
+   <img class="avatar" src="${escapeHTML(p.avatarfull||"")}" onerror="this.style.visibility='hidden'">
+   <div><div class="profile-name">${escapeHTML(p.personaname||"Dota 2")}</div><div class="profile-id">OpenDota Account ID: ${OPENDOTA_ID}</div></div>
+  </div><div class="notice">Статистика загружается из OpenDota. Данные могут отсутствовать, если профиль не индексирован или история игр скрыта.</div>`;
+ }
+ if(tab==="matches")$("dotaContent").innerHTML=matchMarkup(dotaData.matches);
+ if(tab==="heroes")$("dotaContent").innerHTML=heroesMarkup(dotaData.heroes);
+ if(tab==="teammates")$("dotaContent").innerHTML=peersMarkup(dotaData.peers);
+}
+
+function matchMarkup(list){
+ if(!list?.length)return '<div class="empty">Матчи не найдены.</div>';
+ return list.map(m=>`<div class="match-card">
+  <div><b>${m.radiant_win?"Radiant победа":"Dire победа"}</b><div class="muted" style="margin-top:5px">Матч #${m.match_id} · ${Math.round((m.duration||0)/60)} мин</div></div>
+  <div style="text-align:right"><b>${m.kills??"—"}/${m.deaths??"—"}/${m.assists??"—"}</b><div class="muted" style="margin-top:5px">K / D / A</div></div>
+ </div>`).join("");
+}
+function heroesMarkup(list){
+ if(!list?.length)return '<div class="empty">Статистика героев не найдена.</div>';
+ return '<div class="table-wrap"><table><thead><tr><th>Hero ID</th><th>Матчи</th><th>Победы</th><th>Winrate</th></tr></thead><tbody>'+
+ list.slice(0,30).map(h=>`<tr><td>${h.hero_id}</td><td>${fmt(h.games)}</td><td>${fmt(h.win)}</td><td>${h.games?((h.win/h.games)*100).toFixed(1)+"%":"—"}</td></tr>`).join("")+
+ '</tbody></table></div>';
+}
+function peersMarkup(list){
+ if(!list?.length)return '<div class="empty">Данные о тиммейтах не найдены.</div>';
+ return '<div class="table-wrap"><table><thead><tr><th>Игрок</th><th>Совместные матчи</th><th>Победы</th><th>Winrate</th></tr></thead><tbody>'+
+ list.slice(0,30).map(p=>`<tr><td>${escapeHTML(p.personaname||("Player "+p.account_id))}</td><td>${fmt(p.games)}</td><td>${fmt(p.win)}</td><td>${p.games?((p.win/p.games)*100).toFixed(1)+"%":"—"}</td></tr>`).join("")+
+ '</tbody></table></div>';
+}
+
+async function loadDotaMatches(){
+ $("matchesList").innerHTML='<div class="loader">Загружаем матчи...</div>';
+ try{
+  const matches=dotaData.matches.length?dotaData.matches:await odFetch("/players/"+OPENDOTA_ID+"/matches?limit=30");
+  dotaData.matches=matches;
+  $("matchesList").innerHTML=matchMarkup(matches);
+ }catch(e){$("matchesList").innerHTML='<div class="empty error">'+escapeHTML(e.message)+'</div>';}
+}
+async function loadDotaTeammates(){
+ $("teammatesList").innerHTML='<div class="loader">Загружаем тиммейтов...</div>';
+ try{
+  const peers=dotaData.peers.length?dotaData.peers:await odFetch("/players/"+OPENDOTA_ID+"/peers");
+  dotaData.peers=peers;
+  $("teammatesList").innerHTML=peersMarkup(peers);
+ }catch(e){$("teammatesList").innerHTML='<div class="empty error">'+escapeHTML(e.message)+'</div>';}
+}
+
+function saveFaceit(){
+ const nick=$("faceitNick").value.trim();
+ if(!nick){setText("faceitSaved","Введи nickname FACEIT.");return;}
+ try{localStorage.setItem("morazl_faceit_nick",nick);}catch(e){}
+ setText("faceitSaved","Сохранено имя профиля: "+nick+". Для загрузки статистики нужно подключить FACEIT API на backend.");
+ setText("faceitStatus","Ожидает API");
+}
+try{
+ const saved=localStorage.getItem("morazl_faceit_nick");
+ if(saved){$("faceitNick").value=saved;setText("faceitSaved","Сохранённый профиль: "+saved);}
+}catch(e){}
+
+loadSteam();
 </script>
 </body>
 </html>

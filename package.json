@@ -1,8 +1,8 @@
 
 {
   "name": "m0razl-steam-api",
-  "version": "1.0.0",
-  "description": "M0RAZL.GG Steam API backend",
+  "version": "2.0.0",
+  "description": "M0RAZL.GG Steam API and authentication",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -11,6 +11,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "passport": "^0.7.0",
+    "passport-steam": "^1.0.18"
   }
 }
